@@ -51,6 +51,16 @@ def complete_task(task_id):
     print(f"Task #{task_id} not found")
 
 
+def delete_task(task_id):
+    tasks = load_tasks()
+    updated = [t for t in tasks if t["id"] != task_id]
+    if len(updated) == len(tasks):
+        print(f"Task #{task_id} not found")
+        return
+    save_tasks(updated)
+    print(f"Deleted task #{task_id}")
+
+
 if __name__ == "__main__":
     import sys
 
@@ -65,5 +75,7 @@ if __name__ == "__main__":
         list_tasks()
     elif cmd == "done" and len(sys.argv) > 2:
         complete_task(int(sys.argv[2]))
+    elif cmd == "delete" and len(sys.argv) > 2:
+        delete_task(int(sys.argv[2]))
     else:
         print("Unknown command or missing args")
